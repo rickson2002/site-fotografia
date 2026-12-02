@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#030303">
+    <title id="doc-title">Rickson | Fotografia — Portfólio Autoral</title>
+
+    <!-- Google Fonts: Combinações Editoriais -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@200;300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuração de Tokens Dinâmicos do Tailwind -->
+    <script src="js/tailwind-config.js"></script>
+
+    <!-- ########################################################################
+         BLOCO 1: CSS (ESTILOS VISUAIS, GRADES, LIGHTBOX HD E ESTÚDIO AO VIVO)
+         ######################################################################## -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<!-- ########################################################################
+     BLOCO 2: HTML (ESTRUTURA DA PÁGINA, GALERIAS, LIGHTBOX E PAINEL ADMIN)
+     ######################################################################## -->
+<body class="bg-dark text-neutral-200 font-sans selection:bg-brand-500 selection:text-black overflow-x-hidden antialiased">
+
+    <!-- ========================================================================
+         BARRA DE COMANDO SUPERIOR DO ESTÚDIO AO VIVO
+         ======================================================================== -->
+    <div id="studio-topbar" class="hidden fixed top-0 left-0 right-0 h-[60px] bg-[#0a0a0e]/95 backdrop-blur-xl border-b border-white/[0.08] z-[165] px-3.5 sm:px-6 items-center justify-between gap-3 select-none shadow-2xl">
+        <!-- Esquerda: Toggle Sidebar & Identidade do Estúdio -->
+        <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+            <button type="button" onclick="toggleStudioCollapse()" class="hidden lg:inline-flex items-center gap-2 px-3 py-2 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-neutral-200 text-xs font-medium rounded-lg transition-all" title="Alternar painel lateral">
+                <i id="studio-collapse-icon" class="fa-solid fa-table-columns text-brand-500 text-xs"></i>
+                <span id="studio-collapse-text">Painel</span>
+            </button>
+
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-brand-500/15 border border-brand-500/35 text-brand-400 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-aperture text-sm"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="font-serif text-sm sm:text-base text-white tracking-wide truncate">Estúdio <span class="text-brand-500">Rickson</span></span>
+                        <span class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Ao Vivo
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Centro: Simulador de Telas (Desktop / Tablet / Celular) -->
+        <div class="hidden lg:flex items-center bg-[#050507] border border-white/[0.08] p-1 rounded-xl gap-1 shrink-0 shadow-inner">
+            <button type="button" onclick="setStudioViewport('desktop')" data-vp="desktop" class="vp-btn px-3 py-1.5 text-[11px] font-semibold bg-brand-500 text-black rounded-lg transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-desktop text-[11px]"></i> Computador
+            </button>
+            <button type="button" onclick="setStudioViewport('tablet')" data-vp="tablet" class="vp-btn px-3 py-1.5 text-[11px] font-semibold text-neutral-400 hover:text-white rounded-lg transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-tablet-screen-button text-[11px]"></i> Tablet
+            </button>
+            <button type="button" onclick="setStudioViewport('mobile')" data-vp="mobile" class="vp-btn px-3 py-1.5 text-[11px] font-semibold text-neutral-400 hover:text-white rounded-lg transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-mobile-screen-button text-[11px]"></i> Celular
+            </button>
+        </div>
+
+        <!-- Direita: Ações Principais -->
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="exportStandaloneHTML()" class="px-3.5 py-2 bg-brand-500 hover:bg-brand-400 text-black text-xs font-bold rounded-lg transition-all flex items-center gap-2 shadow-lg shadow-brand-500/20">
+                <i class="fa-solid fa-cloud-arrow-down text-xs"></i>
+                <span>Baixar Site</span>
+            </button>
+            <button type="button" onclick="closeAdminDashboard()" class="px-3 py-2 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-neutral-200 hover:text-white text-xs font-medium rounded-lg transition-all flex items-center gap-1.5" title="Visualizar site em tela cheia">
+                <i class="fa-solid fa-eye text-xs text-brand-400"></i>
+                <span class="hidden sm:inline">Tela Cheia</span>
+            </button>
+            <button type="button" onclick="logoutAdmin()" class="px-3 py-2 bg-white/[0.02] hover:bg-red-500/15 border border-white/10 hover:border-red-500/40 text-neutral-400 hover:text-red-300 text-xs font-medium rounded-lg transition-all flex items-center gap-1.5" title="Encerrar sessão administrativa">
+                <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i>
+                <span class="hidden md:inline">Sair</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Barra Flutuante Mobile / Tablet para Alternar entre Editar e Pré-visualizar -->
+    <div id="studio-mobile-bar" class="hidden lg:hidden fixed safe-bottom-float left-1/2 -translate-x-1/2 z-[175] bg-[#101016]/95 backdrop-blur-xl border border-white/15 p-1.5 rounded-full shadow-[0_16px_40px_rgba(0,0,0,0.85)] items-center gap-1.5">
+        <button type="button" id="mob-studio-edit-btn" onclick="setMobileStudioMode('edit')" class="min-h-[42px] px-4 py-2 rounded-full bg-brand-500 text-black text-xs font-bold flex items-center gap-2 whitespace-nowrap transition-all">
+            <i class="fa-solid fa-sliders text-xs"></i> Painel Editor
+        </button>
+        <button type="button" id="mob-studio-view-btn" onclick="setMobileStudioMode('preview')" class="min-h-[42px] px-4 py-2 rounded-full text-neutral-200 text-xs font-bold flex items-center gap-2 whitespace-nowrap transition-all">
+            <i class="fa-solid fa-eye text-xs"></i> Ver Site
+        </button>
+    </div>
+
+    <!-- Tela de Carregamento (Preloader) -->
+    <div id="preloader" class="fixed inset-0 bg-[#020202] z-[200] flex flex-col items-center justify-center px-6 text-center transition-opacity duration-700">
+        <span class="font-serif text-xl sm:text-3xl tracking-[0.24em] sm:tracking-[0.3em] text-white uppercase font-light mb-5">
+            Rickson <span class="text-brand-500">|</span> Fotografia
+        </span>
+        <div class="w-44 sm:w-48 h-[1.5px] bg-neutral-900 overflow-hidden rounded-full">
+            <div id="preloader-progress" class="h-full bg-brand-500 w-0 transition-all duration-700 ease-out"></div>
+        </div>
+    </div>
+
+    <!-- Barra de Progresso de Leitura -->
+    <div id="reading-progress" class="fixed top-0 left-0 h-[2px] bg-brand-500 z-[120] transition-all duration-75" style="width: 0%"></div>
+
+    <!-- Cabeçalho Fixo -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 py-3.5 sm:py-5 transition-all duration-500">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-3">
+            <a href="#" class="font-serif text-[clamp(0.98rem,3.6vw,1.45rem)] tracking-[0.12em] min-[380px]:tracking-[0.18em] sm:tracking-[0.24em] font-light text-white uppercase group truncate min-w-0">
+                <span id="brand-header-name">Rickson</span> <span class="text-brand-500 group-hover:text-white transition-colors">|</span> <span id="brand-header-sub" class="text-neutral-300">Fotografia</span>
+            </a>
+
+            <!-- Navegação Desktop -->
+            <nav class="hidden lg:flex items-center space-x-9 xl:space-x-12 shrink-0">
+                <a href="#" class="text-xs font-medium uppercase tracking-[0.26em] text-neutral-300 hover:text-brand-500 transition-colors py-1">Início</a>
+                <a href="#portfolio" class="text-xs font-medium uppercase tracking-[0.26em] text-neutral-300 hover:text-brand-500 transition-colors py-1">Portfólio</a>
+                <a href="#sobre" class="text-xs font-medium uppercase tracking-[0.26em] text-neutral-300 hover:text-brand-500 transition-colors py-1">Sobre</a>
+                <a href="#experiencia" class="text-xs font-medium uppercase tracking-[0.26em] text-neutral-300 hover:text-brand-500 transition-colors py-1">Serviços</a>
+                <a href="#contato" class="px-5 py-2.5 border border-brand-500/70 text-brand-400 hover:bg-brand-500 hover:text-black text-xs font-bold uppercase tracking-[0.24em] rounded-sm transition-all">Reservar</a>
+            </nav>
+
+            <!-- Botão Menu Mobile / Tablet -->
+            <button id="mobile-menu-btn" type="button" class="lg:hidden relative z-[110] w-11 h-11 shrink-0 flex flex-col items-center justify-center gap-[5px] text-white focus:outline-none" aria-label="Abrir Menu">
+                <span id="bar1" class="w-6 h-[1.5px] bg-white transition-all duration-300"></span>
+                <span id="bar2" class="w-6 h-[1.5px] bg-brand-500 transition-all duration-300"></span>
+                <span id="bar3" class="w-6 h-[1.5px] bg-white transition-all duration-300"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile / Tablet Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 h-[100dvh] bg-black/95 backdrop-blur-xl z-[105] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-400 lg:hidden overflow-y-auto py-16">
+        <nav class="flex flex-col items-center gap-4 sm:gap-6 text-center px-6 w-full max-w-sm">
+            <a href="#" class="mobile-link font-serif text-2xl sm:text-3xl text-white hover:text-brand-500 transition-colors py-1.5">Início</a>
+            <a href="#portfolio" class="mobile-link font-serif text-2xl sm:text-3xl text-white hover:text-brand-500 transition-colors py-1.5">Portfólio</a>
+            <a href="#sobre" class="mobile-link font-serif text-2xl sm:text-3xl text-white hover:text-brand-500 transition-colors py-1.5">Sobre</a>
+            <a href="#experiencia" class="mobile-link font-serif text-2xl sm:text-3xl text-white hover:text-brand-500 transition-colors py-1.5">Serviços</a>
+            <a href="#contato" class="mobile-link mt-2 w-full sm:w-auto px-8 py-3.5 bg-brand-500 text-black text-xs font-bold uppercase tracking-[0.26em] rounded-sm">Fazer Reserva</a>
+            <button type="button" onclick="closeMobileMenu(); openAdminModal();" class="mt-4 min-h-[44px] px-4 text-xs uppercase tracking-[0.22em] text-neutral-400 hover:text-brand-500 inline-flex items-center justify-center gap-2">
+                <i class="fa-solid fa-lock text-brand-500 text-xs"></i>
+                <span>Área Administrativa</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Palco Principal do Site -->
+    <div id="site-stage">
+        <!-- Seção Hero (Capa) -->
+        <section data-studio-section="capa" class="relative min-h-screen min-h-[100dvh] flex items-center justify-center overflow-hidden">
+            <button type="button" onclick="openStudioSection('paginas', 'acc-hero')" class="studio-section-badge absolute top-24 right-5 z-30 items-center gap-2 px-3.5 py-2 bg-[#0b0b10]/95 backdrop-blur-md border border-brand-500/80 text-brand-400 hover:bg-brand-500 hover:text-black text-[11px] font-bold uppercase tracking-wider rounded-lg shadow-2xl transition-all">
+                <i class="fa-solid fa-pen text-[10px]"></i> Editar Capa
+            </button>
+
+            <div class="absolute inset-0 z-0" id="hero-parallax">
+                <div id="hero-overlay-layer" class="absolute inset-0 bg-black/45 z-10"></div>
+                <img id="hero-bg-img" src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=95&w=2400&auto=format&fit=crop" 
+                     alt="Fotografia Autoral Rickson" 
+                     onerror="this.src='https://placehold.co/1920x1080/0a0a0a/d4af37?text=Rickson+Fotografia'"
+                     class="w-full h-[115%] object-cover filter brightness-[0.65] contrast-[1.08] scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-black/75 z-10"></div>
+            </div>
+
+            <div id="hero-content-box" class="relative z-20 w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col items-center lg:items-start text-center lg:text-left pt-24 pb-16 sm:pb-20">
+                <div class="overflow-hidden mb-3.5 sm:mb-5 max-w-full">
+                    <p id="hero-eyebrow" class="text-brand-500 uppercase tracking-[0.2em] sm:tracking-[0.38em] text-[10px] sm:text-xs md:text-sm font-semibold transform translate-y-full transition-transform duration-1000 hero-text-anim">
+                        Retratos, Estúdio & Histórias Reais
+                    </p>
+                </div>
+                
+                <h1 class="hero-headline font-serif font-light text-white mb-5 sm:mb-8 max-w-full">
+                    <div class="overflow-hidden pb-2 -mb-2 pr-2"><span id="hero-title-1" class="block transform translate-y-full transition-transform duration-1000 delay-100 hero-text-anim">A poesia silenciosa</span></div>
+                    <div class="overflow-hidden pb-2 -mb-2 pr-2"><span id="hero-title-2" class="block transform translate-y-full transition-transform duration-1000 delay-200 hero-text-anim"><span class="italic text-neutral-300">do instante</span> eterno.</span></div>
+                </h1>
+                
+                <div class="overflow-hidden max-w-xl md:max-w-2xl">
+                    <p id="hero-subtitle" class="text-neutral-300 text-sm sm:text-base md:text-lg font-light tracking-wide leading-relaxed transform translate-y-full transition-transform duration-1000 delay-300 hero-text-anim">
+                        Fotografia autoral focada na luz natural, direção sensível e na verdadeira essência de cada história.
+                    </p>
+                </div>
+
+                <div id="hero-cta-wrap" class="mt-8 sm:mt-12 w-full sm:w-auto flex justify-center lg:justify-start overflow-hidden">
+                    <a href="#portfolio" class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-3.5 group transform translate-y-full transition-transform duration-1000 delay-300 hero-text-anim px-7 sm:px-8 py-4 bg-white text-black hover:bg-brand-500 hover:text-black text-xs font-bold uppercase tracking-[0.22em] sm:tracking-[0.26em] rounded-sm">
+                        <span id="hero-cta-text">Explorar Portfólio</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1.5"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Portfólio / Álbuns, Pastas e Ensaios em Níveis -->
+        <section id="portfolio" data-studio-section="fotos" class="py-16 sm:py-28 lg:py-36 bg-dark border-t border-neutral-900">
+            <button type="button" onclick="openStudioSection('fotos')" class="studio-section-badge absolute top-6 right-5 z-30 items-center gap-2 px-3.5 py-2 bg-[#0b0b10]/95 backdrop-blur-md border border-brand-500/80 text-brand-400 hover:bg-brand-500 hover:text-black text-[11px] font-bold uppercase tracking-wider rounded-lg shadow-2xl transition-all">
+                <i class="fa-regular fa-images text-xs"></i> Gerenciar Álbuns
+            </button>
+            <div class="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12">
+                <!-- Cabeçalho da Seção de Álbuns -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-10 sm:mb-16 reveal-up">
+                    <div>
+                        <p id="gallery-eyebrow" class="text-brand-500 uppercase tracking-[0.32em] sm:tracking-[0.4em] text-[11px] sm:text-xs font-bold mb-2.5 sm:mb-3">Curadoria Visual</p>
+                        <h2 id="gallery-title" class="section-heading font-serif text-white font-light tracking-wide">
+                            Galeria <span class="italic text-neutral-400">Selecionada</span>
+                        </h2>
+                    </div>
+
+                    <!-- Navegação entre Álbuns e Todas as Fotos -->
+                    <div id="gallery-filters" class="flex items-center overflow-x-auto no-scrollbar gap-5 sm:gap-8 pb-2 -mx-1 px-1">
+                        <!-- Renderizado dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- VISÃO 1: GRADE DE CAPAS DOS 4 ÁLBUNS PRINCIPAIS -->
+                <div id="albums-overview-wrapper">
+                    <div id="albums-grid-container" class="albums-grid">
+                        <!-- Capas dos álbuns renderizadas via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- VISÃO 2: DENTRO DE UM ÁLBUM / PASTA / ENSAIO (NAVEGAÇÃO EM NÍVEIS) -->
+                <div id="album-detail-wrapper" class="hidden space-y-8 sm:space-y-10">
+                    <div id="album-detail-header" class="bg-dark-100 border border-neutral-800/90 p-5 sm:p-8 lg:p-10 rounded-sm flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div class="space-y-3 max-w-3xl min-w-0">
+                            <nav id="album-breadcrumb" aria-label="Caminho da galeria" class="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-400 mb-1">
+                                <!-- Gerado dinamicamente -->
+                            </nav>
+
+                            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                                <span id="album-detail-badge" class="text-[10px] uppercase tracking-[0.26em] text-neutral-400 font-bold">Coleção Autoral</span>
+                                <span class="text-neutral-700">•</span>
+                                <span id="album-detail-count" class="text-[10px] uppercase tracking-[0.22em] text-brand-400 font-bold">0 itens</span>
+                            </div>
+                            <h3 id="album-detail-title" class="font-serif text-2xl sm:text-4xl lg:text-5xl text-white font-light">Retratos</h3>
+                            <p id="album-detail-desc" class="text-neutral-400 text-xs sm:text-sm font-light leading-relaxed"></p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
+                            <button type="button" onclick="openCurrentAlbumUpload()" id="studio-public-add-photos-btn" class="hidden min-h-[44px] px-4 py-3 bg-brand-500 hover:bg-brand-400 text-black text-[11px] font-bold uppercase tracking-[0.2em] rounded-sm transition-colors items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>Adicionar Fotos</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SUBNÍVEL: PASTAS E ENSAIOS DENTRO DO ÁLBUM / PASTA ATUAL -->
+                    <div id="subfolders-section" class="hidden space-y-5">
+                        <div class="flex items-center justify-between border-b border-neutral-900 pb-3 gap-2">
+                            <span id="subfolders-heading" class="text-[11px] font-bold uppercase tracking-[0.24em] text-brand-400 inline-flex items-center gap-2">
+                                <i class="fa-regular fa-folder-open text-xs"></i>
+                                <span>Pastas & Ensaios</span>
+                            </span>
+                            <span id="subfolders-count-label" class="text-[11px] text-neutral-500 shrink-0"></span>
+                        </div>
+                        <div id="subfolders-container" class="folders-grid">
+                            <!-- Cards das pastas/ensaios renderizados via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- GALERIA DE FOTOS DO NÍVEL ATUAL -->
+                    <div id="photos-section-wrapper" class="space-y-5">
+                        <div id="photos-section-divider" class="hidden items-center justify-between border-b border-neutral-900 pb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-neutral-300 inline-flex items-center gap-2">
+                                <i class="fa-regular fa-images text-brand-500 text-xs"></i>
+                                <span>Fotografias</span>
+                            </span>
+                        </div>
+                        <div id="gallery-container" class="gallery-grid layout-editorial">
+                            <!-- Preenchido dinamicamente pelo JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Sobre -->
+        <section id="sobre" data-studio-section="sobre" class="py-16 sm:py-28 lg:py-40 bg-dark-100 relative overflow-hidden border-t border-neutral-900">
+            <button type="button" onclick="openStudioSection('paginas', 'acc-sobre')" class="studio-section-badge absolute top-6 right-5 z-30 items-center gap-2 px-3.5 py-2 bg-[#0b0b10]/95 backdrop-blur-md border border-brand-500/80 text-brand-400 hover:bg-brand-500 hover:text-black text-[11px] font-bold uppercase tracking-wider rounded-lg shadow-2xl transition-all">
+                <i class="fa-solid fa-pen text-[10px]"></i> Editar Sobre
+            </button>
+            <div class="max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-16 lg:gap-20 items-center">
+                    <div class="lg:col-span-5 reveal-left">
+                        <div class="relative group max-w-xs sm:max-w-md mx-auto lg:max-w-none pr-3 pb-3 sm:pr-4 sm:pb-4">
+                            <div class="absolute inset-0 bg-gradient-to-br from-brand-500 to-brand-600/30 transform translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 transition-transform duration-500 group-hover:translate-x-5 group-hover:translate-y-5 rounded-sm"></div>
+                            <div class="relative z-10 p-1 bg-neutral-900 border border-brand-500/40 rounded-sm overflow-hidden">
+                                <img id="about-img" src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=95&w=1400&auto=format&fit=crop" 
+                                     alt="Rickson Fotógrafo" 
+                                     onerror="this.src='https://placehold.co/800x1000/111111/d4af37?text=Rickson'"
+                                     class="w-full aspect-[3/4] object-cover contrast-110 transition-transform duration-700 group-hover:scale-[1.02]">
+                            </div>
+                            <div class="absolute -right-10 bottom-20 z-20 transform rotate-90 origin-bottom-right hidden xl:block pointer-events-none">
+                                <span class="text-stroke font-serif text-6xl font-bold uppercase tracking-widest whitespace-nowrap opacity-35">Olhar Autoral</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6 sm:space-y-8 reveal-up delay-200 text-center lg:text-left">
+                        <div>
+                            <p id="about-eyebrow" class="text-brand-500 uppercase tracking-[0.32em] sm:tracking-[0.4em] text-[11px] sm:text-xs font-bold mb-3 sm:mb-4">A Lente por Trás da Luz</p>
+                            <h2 id="about-title" class="section-heading font-serif text-white font-light">
+                                Olá, eu sou o <span class="italic text-brand-400">Rickson.</span>
+                            </h2>
+                        </div>
+                        
+                        <div class="space-y-4 sm:space-y-5 text-neutral-300 text-sm sm:text-base md:text-lg font-light tracking-wide leading-relaxed">
+                            <p id="about-p1">Através da fotografia, encontrei uma forma de transformar sentimentos, momentos e detalhes em histórias que podem ser lembradas para sempre. Com o meu olhar fotográfico, busco registrar muito mais do que apenas imagens: procuro capturar emoções, conexões e a essência de cada instante.</p>
+                            <p id="about-p2">Meu objetivo é contar histórias verdadeiras e marcantes, eternizando momentos especiais de forma única e sensível. Cada ensaio é pensado para transmitir beleza, sentimento e autenticidade, criando memórias que poderão ser guardadas e revividas por gerações.</p>
+                            <p id="about-p3">Mais do que fotografar, quero realizar sonhos, transformar momentos simples em lembranças inesquecíveis e fazer com que cada pessoa se reconheça e se emocione ao ver sua própria história registrada.</p>
+                        </div>
+
+                        <div class="pt-6 sm:pt-8 border-t border-neutral-800/80 grid grid-cols-2 sm:flex sm:flex-wrap justify-center lg:justify-start gap-5 sm:gap-10">
+                            <div>
+                                <span id="about-stat1-val" class="block text-white font-serif text-2xl sm:text-3xl mb-1">100%</span>
+                                <span id="about-stat1-label" class="text-neutral-500 text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.24em] font-bold">Direção Personalizada</span>
+                            </div>
+                            <div>
+                                <span id="about-stat2-val" class="block text-white font-serif text-2xl sm:text-3xl mb-1">Fine Art</span>
+                                <span id="about-stat2-label" class="text-neutral-500 text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.24em] font-bold">Curadoria & Entrega</span>
+                            </div>
+                            <div class="col-span-2 sm:col-span-1 flex items-center justify-center lg:justify-start gap-6 pt-1 sm:pt-0">
+                                <a id="about-ig" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center text-xs font-bold uppercase tracking-[0.24em] text-neutral-300 hover:text-brand-500 transition-colors">Instagram</a>
+                                <a id="about-pin" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center text-xs font-bold uppercase tracking-[0.24em] text-neutral-300 hover:text-brand-500 transition-colors">Pinterest</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Serviços / Disciplinas -->
+        <section id="experiencia" data-studio-section="servicos" class="py-16 sm:py-28 lg:py-40 bg-dark relative border-t border-neutral-900">
+            <button type="button" onclick="openStudioSection('paginas', 'acc-servicos')" class="studio-section-badge absolute top-6 right-5 z-30 items-center gap-2 px-3.5 py-2 bg-[#0b0b10]/95 backdrop-blur-md border border-brand-500/80 text-brand-400 hover:bg-brand-500 hover:text-black text-[11px] font-bold uppercase tracking-wider rounded-lg shadow-2xl transition-all">
+                <i class="fa-solid fa-pen text-[10px]"></i> Editar Serviços
+            </button>
+            <div class="max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="text-center mb-12 sm:mb-20 lg:mb-28 reveal-up">
+                    <p id="services-eyebrow" class="text-brand-500 text-[11px] sm:text-xs uppercase tracking-[0.32em] sm:tracking-[0.4em] font-bold mb-2.5 sm:mb-3">Sessões & Projetos sob Medida</p>
+                    <h2 id="services-title" class="section-heading font-serif text-white font-light tracking-wide">Como Trabalhamos</h2>
+                </div>
+
+                <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7 lg:gap-8 items-stretch">
+                    <!-- Cards de serviços renderizados dinamicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Depoimentos -->
+        <section id="testimonial-section" data-studio-section="depoimentos" class="py-16 sm:py-28 bg-dark-100 border-t border-b border-neutral-900">
+            <button type="button" onclick="openStudioSection('paginas', 'acc-depoimentos')" class="studio-section-badge absolute top-6 right-5 z-30 items-center gap-2 px-3.5 py-2 bg-[#0b0b10]/95 backdrop-blur-md border border-brand-500/80 text-brand-400 hover:bg-brand-500 hover:text-black text-[11px] font-bold uppercase tracking-wider rounded-lg shadow-2xl transition-all">
+                <i class="fa-solid fa-pen text-[10px]"></i> Editar Depoimentos
+            </button>
+            <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center reveal-up">
+                <i class="fa-solid fa-quote-left text-brand-500/40 text-2xl sm:text-4xl mb-6 mx-auto"></i>
+                <div id="testimonial-container" class="transition-all duration-300 min-h-[140px] flex flex-col justify-center">
+                    <!-- Depoimento ativo -->
+                </div>
+                <div id="testimonial-dots" class="flex items-center justify-center gap-1.5 mt-7">
+                    <!-- Indicadores -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Contato e Agendamento Inteligente -->
+        <section id="contato" data-studio-section="contato" class="py-16 sm:py-28 lg:py-40 bg-dark">
+            <button type="button" onclick="openStudioSection('contato')" class="studio-section-badge absolute top-6 right-5 z-30 items-center gap-2 px-3.5 py-2 bg-[#0b0b10]/95 backdrop-blur-md border border-brand-500/80 text-brand-400 hover:bg-brand-500 hover:text-black text-[11px] font-bold uppercase tracking-wider rounded-lg shadow-2xl transition-all">
+                <i class="fa-brands fa-whatsapp text-xs"></i> Editar Contato
+            </button>
+            <div class="max-w-[1250px] mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16">
+                    <div class="lg:col-span-5 reveal-left">
+                        <p id="contact-eyebrow" class="text-brand-500 uppercase tracking-[0.32em] sm:tracking-[0.4em] text-[11px] sm:text-xs font-bold mb-3 sm:mb-4">Agenda & Contatos</p>
+                        <h2 id="contact-title" class="section-heading font-serif text-white font-light tracking-wide mb-5 sm:mb-6">
+                            Fazer uma <span class="italic text-neutral-400">Reserva</span>
+                        </h2>
+                        <p id="contact-subtitle" class="text-neutral-400 text-sm sm:text-base font-light tracking-wide leading-relaxed mb-8 sm:mb-10">
+                            Preencha os detalhes ao lado para receber uma proposta personalizada por e-mail ou inicie uma conversa direta pelo WhatsApp com os dados já preenchidos.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+                            <a id="contact-wa-link" href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 group min-h-[48px]">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full border border-[#25D366]/40 flex items-center justify-center group-hover:bg-[#25D366] group-hover:border-[#25D366] transition-all">
+                                    <i class="fa-brands fa-whatsapp text-[#25D366] group-hover:text-black text-lg"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="block text-[10px] uppercase tracking-[0.22em] text-neutral-500">Atendimento Rápido</span>
+                                    <span class="text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-bold text-neutral-200 group-hover:text-[#25D366] transition-colors">Conversar no WhatsApp</span>
+                                </div>
+                            </a>
+
+                            <a id="contact-email-link" href="mailto:contato@ricksonfotografia.com" class="flex items-center gap-4 group min-h-[48px] min-w-0">
+                                <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full border border-neutral-800 flex items-center justify-center group-hover:border-brand-500 transition-colors">
+                                    <i class="fa-regular fa-envelope text-white group-hover:text-brand-500 text-base"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="block text-[10px] uppercase tracking-[0.22em] text-neutral-500">E-mail Direto</span>
+                                    <span id="contact-email-text" class="text-xs uppercase tracking-[0.1em] sm:tracking-[0.16em] font-bold text-neutral-200 group-hover:text-brand-500 transition-colors break-all">contato@ricksonfotografia.com</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Formulário de Reserva -->
+                    <div class="lg:col-span-7 reveal-up delay-200">
+                        <form onsubmit="submitForm(event)" class="bg-dark-100 border border-neutral-800/90 p-6 sm:p-10 lg:p-12 rounded-sm space-y-6 sm:space-y-7">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7">
+                                <div class="floating-group">
+                                    <input type="text" id="nome" name="name" required placeholder=" " class="floating-input">
+                                    <label for="nome" class="floating-label">Seu Nome</label>
+                                </div>
+                                <div class="floating-group">
+                                    <input type="email" id="email" name="email" required placeholder=" " class="floating-input">
+                                    <label for="email" class="floating-label">Seu E-mail</label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="tipo-ensaio" class="block text-[10px] uppercase tracking-[0.24em] text-brand-500 font-bold mb-2">Tipo de Ensaio</label>
+                                <div class="relative">
+                                    <select id="tipo-ensaio" name="tipo_ensaio" onchange="handleSessionTypeChange(this.value)" style="color-scheme: dark;" class="w-full appearance-none bg-transparent border-b border-neutral-800 focus:border-brand-500 py-3 pr-8 text-white text-base outline-none transition-colors cursor-pointer">
+                                        <option value="Retratos Individuais" class="bg-neutral-950 text-white">Retratos Individuais</option>
+                                        <option value="Ensaio em Estúdio" class="bg-neutral-950 text-white">Ensaio em Estúdio</option>
+                                        <option value="Casamento" class="bg-neutral-950 text-white">Casamento</option>
+                                        <option value="Ensaio de Casal" class="bg-neutral-950 text-white">Ensaio de Casal</option>
+                                        <option value="Editorial / Marca" class="bg-neutral-950 text-white">Editorial / Marca</option>
+                                        <option value="__custom__" class="bg-neutral-950 text-brand-400">Outro (escrever...)</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down text-xs text-neutral-500 pointer-events-none absolute right-1 top-1/2 -translate-y-1/2"></i>
+                                </div>
+                            </div>
+
+                            <!-- Campo Personalizado -->
+                            <div id="tipo-ensaio-custom-wrap" class="hidden -mt-2">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="tipo-ensaio-custom" class="text-[10px] uppercase tracking-[0.2em] text-brand-400 font-bold">Qual ensaio você deseja?</label>
+                                    <span id="tipo-ensaio-custom-counter" class="text-[10px] font-mono text-neutral-400">0 / 20</span>
+                                </div>
+                                <input type="text" id="tipo-ensaio-custom" maxlength="20" oninput="updateCustomSessionCounter(this)" placeholder="Ex: Formatura, Família..."
+                                    class="w-full bg-black/70 border border-neutral-800 focus:border-brand-500 px-3.5 py-2.5 text-white text-sm rounded-sm outline-none transition-colors">
+                            </div>
+
+                            <div class="floating-group">
+                                <textarea id="mensagem" name="message" rows="3" required placeholder=" " class="floating-input resize-none"></textarea>
+                                <label for="mensagem" class="floating-label">Conte sobre sua ideia ou data</label>
+                            </div>
+
+                            <div id="form-msg" class="hidden p-4 bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs tracking-wide leading-relaxed text-center rounded-sm"></div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row gap-3.5">
+                                <button type="submit" id="submit-email-btn" class="flex-1 min-h-[50px] bg-white hover:bg-brand-500 disabled:opacity-60 text-black font-bold text-xs uppercase tracking-[0.18em] py-3.5 px-4 rounded-sm transition-colors flex items-center justify-center gap-2.5 whitespace-nowrap">
+                                    <span id="btn-text">Enviar por E-mail</span>
+                                    <i id="btn-icon" class="fa-solid fa-arrow-right text-xs"></i>
+                                </button>
+                                <button type="button" onclick="sendViaWhatsApp()" class="flex-1 min-h-[50px] border border-[#25D366]/60 text-[#25D366] hover:bg-[#25D366] hover:text-black font-bold text-xs uppercase tracking-[0.18em] py-3.5 px-4 rounded-sm transition-all flex items-center justify-center gap-2.5 whitespace-nowrap">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>Enviar via WhatsApp</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Botão Flutuante Opcional de WhatsApp -->
+        <a id="floating-wa-btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="hidden fixed safe-bottom-float right-5 sm:right-6 z-40 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#25D366] text-black shadow-2xl hover:scale-110 transition-transform items-center justify-center">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+        </a>
+
+        <!-- Botão Flutuante Rápido para Reabrir o Estúdio (Visível apenas quando logado em tela cheia) -->
+        <button type="button" id="floating-reopen-studio-btn" onclick="openAdminDashboard()" class="hidden fixed safe-bottom-float left-5 sm:left-6 z-40 min-h-[46px] px-4 py-2.5 rounded-full bg-[#0e0e14]/95 backdrop-blur-xl border border-brand-500/70 hover:bg-brand-500 text-brand-400 hover:text-black text-xs font-bold uppercase tracking-[0.14em] shadow-[0_12px_32px_rgba(0,0,0,0.8)] transition-all items-center gap-2.5">
+            <i class="fa-solid fa-sliders text-xs"></i>
+            <span>Voltar ao Estúdio</span>
+        </button>
+
+        <!-- Lightbox Modal em Tela Cheia com Zoom em Resolução Nativa HD -->
+        <div id="lightbox" class="fixed inset-0 h-screen h-[100dvh] bg-black/95 backdrop-blur-md z-[140] hidden flex-col justify-between p-3 sm:p-6 lg:p-8 safe-top safe-bottom opacity-0 transition-opacity duration-300 select-none">
+            <div class="flex items-center justify-between max-w-[1600px] w-full mx-auto z-30 shrink-0 gap-2">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <span id="lb-counter" class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em] text-neutral-300 shrink-0">1 / 8</span>
+                    <span id="lb-resolution-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[10px] font-mono text-brand-400 truncate">
+                        <i class="fa-solid fa-award text-[9px]"></i>
+                        <span id="lb-resolution-text">Original HD</span>
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="lb-expand-btn" onclick="toggleLightboxExpand()" class="min-h-[42px] px-3 sm:px-4 py-2 rounded-full bg-white/[0.06] hover:bg-brand-500 border border-neutral-800 hover:border-brand-500 text-neutral-200 hover:text-black text-[11px] font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center gap-2">
+                        <i id="lb-expand-icon" class="fa-solid fa-expand text-xs"></i>
+                        <span id="lb-expand-label">Expandir</span>
+                    </button>
+                    <button type="button" onclick="closeLightbox()" class="min-h-[42px] px-3.5 sm:px-4 py-2 rounded-full bg-white/[0.08] hover:bg-red-500/90 border border-neutral-700 hover:border-red-500 text-white text-[11px] font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center gap-2" aria-label="Fechar Visualização">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                        <span class="hidden sm:inline">Fechar</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative flex-1 min-h-0 flex items-center justify-center my-2 overflow-hidden">
+                <button type="button" id="lb-prev-btn" onclick="navigateLightbox(-1)" class="absolute left-1 sm:left-3 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/80 backdrop-blur-sm border border-neutral-800 hover:border-brand-500 text-white flex items-center justify-center transition-all" aria-label="Foto Anterior">
+                    <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+                </button>
+
+                <div id="lb-stage-wrapper" class="flex flex-col landscape:flex-row lg:flex-row items-center justify-center gap-4 sm:gap-7 lg:gap-12 max-w-6xl w-full h-full mx-auto px-11 sm:px-16 transition-all duration-300">
+                    <div id="lb-img-viewport" class="relative group flex-1 min-h-0">
+                        <img id="lb-image" src="" alt="Fotografia Ampliada" draggable="false"
+                            class="border border-neutral-800/80 shadow-2xl cursor-zoom-in">
+                        <span id="lb-zoom-hint" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-sm border border-white/15 text-neutral-200 text-[10px] uppercase tracking-[0.16em] font-semibold opacity-0 lg:group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            <i class="fa-solid fa-magnifying-glass-plus text-brand-400 mr-1.5"></i>Duplo clique ou use + / − para zoom HD
+                        </span>
+                    </div>
+                    
+                    <div id="lb-info-panel" class="text-center landscape:text-left lg:text-left max-w-sm w-full shrink-0 space-y-2 sm:space-y-3 px-2 sm:px-0">
+                        <span id="lb-category" class="text-brand-500 text-[10px] sm:text-xs uppercase tracking-[0.26em] font-bold block truncate"></span>
+                        <h3 id="lb-title" class="font-serif text-lg sm:text-2xl lg:text-3xl text-white font-light leading-snug"></h3>
+                        <p id="lb-story" class="text-neutral-300 text-xs sm:text-sm font-light leading-relaxed max-h-[16dvh] sm:max-h-[26dvh] overflow-y-auto pr-1"></p>
+                    </div>
+                </div>
+
+                <button type="button" id="lb-next-btn" onclick="navigateLightbox(1)" class="absolute right-1 sm:right-3 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/80 backdrop-blur-sm border border-neutral-800 hover:border-brand-500 text-white flex items-center justify-center transition-all" aria-label="Próxima Foto">
+                    <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col items-center gap-2.5 shrink-0 z-30 w-full max-w-4xl mx-auto">
+                <div id="lb-zoom-toolbar" class="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 bg-[#111116]/95 backdrop-blur-md border border-white/15 px-2.5 py-1.5 rounded-full shadow-2xl">
+                    <button type="button" id="lb-zoom-out-btn" onclick="zoomLightboxBy(-0.45)" disabled
+                        class="w-10 h-10 rounded-full bg-white/[0.05] hover:bg-brand-500 disabled:opacity-35 disabled:hover:bg-white/[0.05] disabled:hover:text-white text-white hover:text-black flex items-center justify-center transition-colors"
+                        title="Reduzir zoom (-)" aria-label="Reduzir zoom">
+                        <i class="fa-solid fa-minus text-xs"></i>
+                    </button>
+
+                    <button type="button" id="lb-zoom-level-btn" onclick="resetLightboxZoom()"
+                        class="min-w-[64px] h-10 px-3 rounded-full bg-black/70 border border-white/10 hover:border-brand-500 text-brand-400 font-mono text-xs font-bold tracking-wider transition-colors"
+                        title="Clique para voltar a 100%">
+                        100%
+                    </button>
+
+                    <button type="button" id="lb-zoom-in-btn" onclick="zoomLightboxBy(0.45)"
+                        class="w-10 h-10 rounded-full bg-white/[0.05] hover:bg-brand-500 disabled:opacity-35 text-white hover:text-black flex items-center justify-center transition-colors"
+                        title="Ampliar zoom (+)" aria-label="Ampliar zoom">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                    </button>
+
+                    <span class="w-[1px] h-5 bg-white/10 mx-0.5"></span>
+
+                    <button type="button" id="lb-native-1to1-btn" onclick="zoomLightboxToNative()"
+                        class="h-10 px-3 sm:px-3.5 rounded-full bg-white/[0.05] hover:bg-brand-500 text-neutral-200 hover:text-black text-[11px] font-bold uppercase tracking-[0.14em] transition-colors inline-flex items-center gap-1.5"
+                        title="Ampliar para nitidez nativa 1:1 (pixel real da câmera)">
+                        <i class="fa-solid fa-magnifying-glass-plus text-xs"></i>
+                        <span>Detalhe 1:1</span>
+                    </button>
+
+                    <button type="button" id="lb-reset-zoom-btn" onclick="resetLightboxZoom()"
+                        class="hidden h-10 px-3 sm:px-3.5 rounded-full bg-brand-500 hover:bg-brand-400 text-black text-[11px] font-bold uppercase tracking-[0.14em] transition-colors items-center gap-1.5"
+                        title="Voltar ao tamanho ajustado à tela">
+                        <i class="fa-solid fa-rotate-left text-xs"></i>
+                        <span>Tamanho Original</span>
+                    </button>
+                </div>
+
+                <div id="lb-thumbnails" class="flex items-center justify-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1 max-w-3xl mx-auto w-full">
+                    <!-- Gerado via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Rodapé com Acesso Visível ao Painel do Fotógrafo -->
+        <footer class="bg-[#020202] py-12 sm:py-14 border-t border-neutral-900">
+            <div class="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row items-center justify-between gap-6">
+                <a href="#" class="font-serif text-lg sm:text-xl tracking-[0.2em] font-light text-white uppercase">
+                    <span id="brand-footer-name">Rickson</span> <span class="text-brand-500">|</span> <span id="brand-footer-sub">Fotografia</span>
+                </a>
+                <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center">
+                    <p id="footer-copy" class="text-[10px] sm:text-[11px] text-neutral-500 uppercase tracking-[0.18em] sm:tracking-[0.24em]">
+                        &copy; 2026 Rickson Fotografia. Todos os direitos reservados.
+                    </p>
+                    <button type="button" onclick="openAdminModal()" class="group cursor-pointer min-h-[44px] inline-flex items-center gap-2.5 text-[11px] font-bold text-neutral-200 hover:text-black bg-neutral-900/90 hover:bg-brand-500 border border-neutral-700 hover:border-brand-500 uppercase tracking-[0.2em] transition-all py-2.5 px-4 rounded-sm shadow-lg">
+                        <i id="footer-lock-icon" class="fa-solid fa-lock text-brand-500 group-hover:text-black text-xs"></i>
+                        <span id="footer-admin-label">Área Administrativa</span>
+                    </button>
+                </div>
+                <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="cursor-pointer w-11 h-11 rounded-full border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-brand-500 hover:border-brand-500 transition-colors" aria-label="Voltar ao topo">
+                    <i class="fa-solid fa-arrow-up text-xs"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================================================
+         MODAL DE LOGIN ADMINISTRATIVO (ESTÚDIO RICKSON)
+         ======================================================================== -->
+    <div id="admin-login-modal" onclick="if(event.target === this) closeLoginModal()" class="fixed inset-0 h-[100dvh] bg-black/90 backdrop-blur-xl z-[150] hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-md bg-[#0d0d12] border border-white/[0.1] p-6 sm:p-9 rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,0.9)] relative my-auto max-h-[92dvh] overflow-y-auto overflow-x-hidden">
+            <!-- Brilho Editorial Sutil no Topo -->
+            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-48 bg-brand-500/15 blur-3xl rounded-full"></div>
+
+            <button type="button" onclick="closeLoginModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/[0.04] border border-white/10 hover:border-brand-500 text-neutral-400 hover:text-white flex items-center justify-center transition-all" aria-label="Fechar">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+
+            <div class="relative text-center mb-7">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 border border-brand-500/35 text-brand-400 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-brand-500/10">
+                    <i class="fa-solid fa-camera-retro text-2xl"></i>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.26em] text-brand-400 font-bold mb-1.5">
+                    <i class="fa-solid fa-shield-halved text-[9px]"></i> Ambiente Restrito
+                </span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-white font-light">Estúdio Rickson</h3>
+                <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed max-w-xs mx-auto">Acesse o painel de curadoria para gerenciar álbuns, pastas, fotografias e identidade visual.</p>
+            </div>
+
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="relative space-y-4">
+                <div>
+                    <label for="admin-user" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Usuário</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none">
+                            <i class="fa-regular fa-user text-xs"></i>
+                        </span>
+                        <input type="text" id="admin-user" required autocomplete="username" placeholder="Digite seu login"
+                            class="studio-input pl-10 pr-4 py-3 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="admin-pass" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">Senha</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none">
+                            <i class="fa-solid fa-key text-xs"></i>
+                        </span>
+                        <input type="password" id="admin-pass" required autocomplete="current-password" placeholder="••••••••"
+                            class="studio-input pl-10 pr-11 py-3 text-sm">
+                        <button type="button" onclick="toggleAdminPassVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-brand-400 p-2 rounded-lg transition-colors" aria-label="Mostrar senha">
+                            <i id="admin-pass-eye" class="fa-regular fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="admin-login-error" class="hidden p-3.5 bg-red-950/60 border border-red-500/40 text-red-200 text-xs text-center rounded-xl flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation text-red-400 text-xs"></i>
+                    <span>Usuário ou senha incorretos. Tente novamente.</span>
+                </div>
+
+                <button type="submit" class="w-full min-h-[48px] bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs uppercase tracking-[0.2em] py-3.5 rounded-xl transition-all shadow-lg shadow-brand-500/25 mt-2 flex items-center justify-center gap-2">
+                    <span>Entrar no Estúdio</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificação Toast Elegante do Estúdio -->
+    <div id="admin-toast" class="hidden fixed top-[72px] right-4 z-[210] bg-[#14141b]/95 backdrop-blur-xl border border-brand-500/60 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.8)] max-w-[calc(100vw-2rem)] border-l-4 border-l-brand-500"></div>
+
+    <!-- ========================================================================
+         PAINEL LATERAL DO ESTÚDIO AO VIVO (WORKBENCH PROFISSIONAL)
+         ======================================================================== -->
+    <aside id="admin-dashboard-modal" class="fixed top-[60px] left-0 bottom-0 w-full lg:w-[420px] xl:w-[470px] studio-surface border-r border-white/[0.08] z-[160] hidden flex-col shadow-[20px_0_60px_rgba(0,0,0,0.75)] transition-transform duration-300">
+        
+        <!-- Barra de Navegação Principal do Estúdio -->
+        <div class="bg-[#07070a]/90 backdrop-blur-md border-b border-white/[0.08] p-2.5 shrink-0">
+            <div class="grid grid-cols-5 gap-1.5 bg-[#0e0e13] p-1 rounded-xl border border-white/[0.06]">
+                <button type="button" onclick="switchAdminTab('fotos')" class="admin-tab-btn py-2 px-1 rounded-lg flex flex-col items-center justify-center gap-1 bg-brand-500/15 border border-brand-500/40 text-white transition-all" data-tab="fotos">
+                    <i class="fa-regular fa-images text-xs text-brand-400"></i>
+                    <span class="text-[11px] font-semibold tracking-tight">Álbuns</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('design')" class="admin-tab-btn py-2 px-1 rounded-lg flex flex-col items-center justify-center gap-1 border border-transparent text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all" data-tab="design">
+                    <i class="fa-solid fa-palette text-xs text-brand-400"></i>
+                    <span class="text-[11px] font-semibold tracking-tight">Visual</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('paginas')" class="admin-tab-btn py-2 px-1 rounded-lg flex flex-col items-center justify-center gap-1 border border-transparent text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all" data-tab="paginas">
+                    <i class="fa-solid fa-pen-nib text-xs text-brand-400"></i>
+                    <span class="text-[11px] font-semibold tracking-tight">Textos</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('contato')" class="admin-tab-btn py-2 px-1 rounded-lg flex flex-col items-center justify-center gap-1 border border-transparent text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all" data-tab="contato">
+                    <i class="fa-brands fa-whatsapp text-xs text-brand-400"></i>
+                    <span class="text-[11px] font-semibold tracking-tight">Contato</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('publicar')" class="admin-tab-btn py-2 px-1 rounded-lg flex flex-col items-center justify-center gap-1 border border-transparent text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-all" data-tab="publicar">
+                    <i class="fa-solid fa-cloud-arrow-up text-xs text-brand-400"></i>
+                    <span class="text-[11px] font-semibold tracking-tight">Publicar</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Área de Conteúdo Rolável -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-5 pb-28 lg:pb-8 space-y-4">
+            
+            <!-- ================================================================
+                 MÓDULO 1: ÁLBUNS, PASTAS & FOTOGRAFIAS
+                 ================================================================ -->
+            <div id="admin-tab-fotos" class="admin-tab-panel space-y-4">
+
+                <!-- Cabeçalho Contextual de Navegação -->
+                <div class="studio-card p-3.5 sm:p-4 rounded-xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <button type="button" id="admin-back-galleries-btn" onclick="stepBackAdminGallery()" class="hidden w-9 h-9 bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white rounded-lg items-center justify-center shrink-0 transition-all" title="Voltar ao nível anterior">
+                            <i class="fa-solid fa-arrow-left text-brand-400 text-xs"></i>
+                        </button>
+                        <div class="min-w-0">
+                            <span id="admin-gallery-breadcrumb-label" class="block text-[10px] uppercase tracking-[0.2em] text-brand-400 font-bold truncate">Curadoria de Portfólio</span>
+                            <h4 id="admin-gallery-view-title" class="font-serif text-lg sm:text-xl text-white truncate leading-tight">Meus Álbuns</h4>
+                        </div>
+                    </div>
+                    <button type="button" id="admin-top-create-btn" onclick="handleTopCreateButton()" class="min-h-[38px] px-3.5 py-2 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs rounded-lg transition-all flex items-center gap-1.5 shrink-0 shadow-md shadow-brand-500/20">
+                        <i class="fa-solid fa-folder-plus text-xs"></i>
+                        <span id="admin-top-create-label">Novo Álbum</span>
+                    </button>
+                </div>
+
+                <!-- Drawer Inline: Criar Novo Álbum Raiz -->
+                <div id="new-gallery-box" class="hidden bg-[#15151d] border border-brand-500/50 p-4 rounded-xl space-y-3.5 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-brand-500/15 text-brand-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-book-open text-xs"></i>
+                            </span>
+                            <div>
+                                <h5 class="font-serif text-base text-white leading-tight">Novo Álbum Principal</h5>
+                                <p class="text-[11px] text-neutral-400">Categoria raiz do seu portfólio.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="toggleNewGalleryForm(false)" class="w-8 h-8 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-neutral-400 hover:text-white flex items-center justify-center">
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
+                    <form onsubmit="createNewGalleryAdmin(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Nome do Álbum *</label>
+                            <input type="text" id="new-gallery-name" required placeholder="Ex: Eventos, Shows, Moda..."
+                                class="studio-input px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Subtítulo (Opcional)</label>
+                            <input type="text" id="new-gallery-subtitle" placeholder="Ex: Coleção • Eventos"
+                                class="studio-input px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Descrição (Opcional)</label>
+                            <textarea id="new-gallery-desc" rows="2" placeholder="Conte brevemente sobre este trabalho..."
+                                class="studio-input px-3 py-2 text-xs resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs rounded-lg transition-colors">
+                            Criar e Abrir Álbum
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Drawer Inline: Criar Nova Pasta / Sub-álbum -->
+                <div id="new-folder-box" class="hidden bg-[#15151d] border border-brand-500/50 p-4 rounded-xl space-y-3.5 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-8 h-8 rounded-lg bg-brand-500/15 text-brand-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-folder-plus text-xs"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <h5 class="font-serif text-base text-white leading-tight">Nova Pasta / Ensaio</h5>
+                                <p id="new-folder-parent-hint" class="text-[11px] text-neutral-400 truncate">Será criada dentro do nível atual.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="toggleNewFolderForm(false)" class="w-8 h-8 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-neutral-400 hover:text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
+                    <form onsubmit="createNewFolderAdmin(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Nome da Pasta / Ensaio *</label>
+                            <input type="text" id="new-folder-name" required placeholder="Ex: Ensaios ou Ensaio Nathan"
+                                class="studio-input px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Subtítulo / Etiqueta (Opcional)</label>
+                            <input type="text" id="new-folder-subtitle" placeholder="Ex: Ensaio Externo • 2026"
+                                class="studio-input px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Descrição (Opcional)</label>
+                            <textarea id="new-folder-desc" rows="2" placeholder="Descreva esta pasta ou ensaio..."
+                                class="studio-input px-3 py-2 text-xs resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs rounded-lg transition-colors">
+                            Criar Pasta e Entrar
+                        </button>
+                    </form>
+                </div>
+
+                <!-- VISÃO A: LISTA DE ÁLBUNS RAIZ -->
+                <div id="admin-galleries-overview" class="space-y-3.5">
+                    <div class="studio-card p-3.5 rounded-xl space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-sitemap text-brand-400 text-xs"></i> Estrutura de Álbuns
+                            </span>
+                            <span id="admin-featured-count-badge" class="text-[11px] font-bold text-brand-400 bg-brand-500/15 border border-brand-500/30 px-2.5 py-0.5 rounded-full">4 / 4 Principais</span>
+                        </div>
+                        <p class="text-xs text-neutral-400 leading-relaxed">
+                            Abra qualquer álbum (ex: <strong class="text-neutral-200">Retratos</strong>) para organizar <strong class="text-brand-400">Pastas</strong> e <strong class="text-neutral-200">Ensaios Individuais</strong> em alta resolução.
+                        </p>
+                    </div>
+
+                    <div id="admin-galleries-cards" class="grid grid-cols-1 gap-3">
+                        <!-- Cards dos álbuns renderizados via JS -->
+                    </div>
+
+                    <button type="button" onclick="enterAdminGallery('all')" class="w-full studio-card hover:border-brand-500/50 p-3.5 rounded-xl flex items-center justify-between gap-3 text-left transition-all group">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-white/[0.05] group-hover:bg-brand-500/15 text-brand-400 flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-layer-group text-xs"></i>
+                            </span>
+                            <div>
+                                <span class="block text-xs font-bold text-white group-hover:text-brand-400 transition-colors">Acervo Completo</span>
+                                <span class="block text-[11px] text-neutral-400">Visualizar todas as fotografias juntas</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="admin-total-photos-badge" class="px-2.5 py-1 rounded-full bg-white/[0.06] text-xs font-mono font-bold text-white">0</span>
+                            <i class="fa-solid fa-chevron-right text-xs text-neutral-500 group-hover:text-brand-400 transition-colors"></i>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- VISÃO B: DENTRO DE UM ÁLBUM OU PASTA ESPECÍFICA -->
+                <div id="admin-inside-gallery-view" class="hidden space-y-4">
+                    
+                    <!-- Subpastas dentro do Nível Atual -->
+                    <div id="admin-subfolders-block" class="studio-card p-4 rounded-xl space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-white flex items-center gap-2">
+                                <i class="fa-regular fa-folder-open text-brand-400 text-xs"></i>
+                                <span>Pastas & Ensaios (<span id="admin-subfolders-count">0</span>)</span>
+                            </span>
+                            <button type="button" onclick="toggleNewFolderForm()" class="px-3 py-1.5 bg-white/[0.06] hover:bg-brand-500 border border-white/10 hover:border-brand-500 text-white hover:text-black font-bold text-[11px] rounded-lg transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-folder-plus text-xs"></i> Nova Pasta
+                            </button>
+                        </div>
+                        <div id="admin-subfolders-list" class="space-y-2.5">
+                            <!-- Subpastas renderizadas via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Área de Upload em Lote -->
+                    <div class="studio-card p-4 rounded-xl space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-brand-400 text-xs"></i>
+                                <span>Enviar Fotografias</span>
+                            </span>
+                            <span id="db-storage-badge" class="text-[10px] uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1">
+                                <i class="fa-solid fa-award text-[10px]"></i> Original 100%
+                            </span>
+                        </div>
+
+                        <label id="multi-dropzone" class="block border border-dashed border-white/20 hover:border-brand-500 bg-[#08080b] hover:bg-brand-500/[0.04] p-5 rounded-xl text-center cursor-pointer transition-all group">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-500/12 border border-brand-500/25 text-brand-400 group-hover:scale-105 flex items-center justify-center mx-auto mb-2.5 transition-transform">
+                                <i class="fa-solid fa-images text-lg"></i>
+                            </div>
+                            <span class="block text-xs font-bold text-white">Toque para escolher ou arraste suas fotos</span>
+                            <span class="block text-[11px] text-neutral-400 mt-1">Sem compressão • Preserva nitidez máxima</span>
+                            <input type="file" id="multi-photo-file-input" multiple accept="image/*" class="hidden" onchange="handleMultiPhotoUpload(event)">
+                        </label>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="document.getElementById('multi-photo-file-input')?.click()" class="min-h-[40px] py-2 px-3 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs rounded-lg transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>Selecionar Fotos</span>
+                            </button>
+                            <button type="button" onclick="openAddPhotoByLink()" class="min-h-[40px] py-2 px-3 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-neutral-200 font-semibold text-xs rounded-lg transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-link text-brand-400 text-xs"></i>
+                                <span>Adicionar Link</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Acordeão: Configurações do Álbum/Pasta Atual -->
+                    <details id="active-gallery-meta-box" class="studio-card rounded-xl group overflow-hidden">
+                        <summary class="p-3.5 sm:p-4 cursor-pointer flex items-center justify-between text-xs font-semibold text-white select-none hover:bg-white/[0.02] transition-colors">
+                            <span class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-white/[0.05] text-brand-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-sliders text-xs"></i>
+                                </span>
+                                <span id="active-meta-summary-label">Nome e Descrição deste Local</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down text-[11px] text-neutral-400 group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <form id="active-gallery-meta-form" onsubmit="saveActiveGalleryMeta(event)" class="p-4 pt-3 border-t border-white/[0.08] space-y-3 bg-[#09090d]">
+                            <div>
+                                <label class="block text-[11px] text-neutral-400 mb-1">Nome</label>
+                                <input type="text" id="active-gallery-name-input" required placeholder="Nome do álbum ou pasta"
+                                    class="studio-input px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-neutral-400 mb-1">Subtítulo</label>
+                                <input type="text" id="active-gallery-sub-input" placeholder="Ex: Ensaio Externo • 2026"
+                                    class="studio-input px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-neutral-400 mb-1">Descrição</label>
+                                <textarea id="active-gallery-desc-input" rows="2" placeholder="Descrição exibida no topo..."
+                                    class="studio-input px-3 py-2 text-xs resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs rounded-lg transition-colors">
+                                Salvar Informações
+                            </button>
+                        </form>
+                    </details>
+
+                    <!-- Acordeão: Editor Individual / Adicionar por Link -->
+                    <details id="photo-editor-details" class="studio-card rounded-xl group overflow-hidden">
+                        <summary id="photo-form-heading" class="p-3.5 sm:p-4 cursor-pointer flex items-center justify-between text-xs font-semibold text-white select-none hover:bg-white/[0.02] transition-colors">
+                            <span class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-white/[0.05] text-brand-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-pen-to-square text-xs"></i>
+                                </span>
+                                <span>Editar Detalhes ou Adicionar Link</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down text-[11px] text-neutral-400 group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <form id="admin-photo-form" onsubmit="savePhotoForm(event)" class="p-4 pt-3 border-t border-white/[0.08] space-y-3 bg-[#09090d]">
+                            <input type="hidden" id="edit-photo-id" value="">
+                            <div>
+                                <label class="block text-[11px] text-neutral-300 mb-1">Arquivo ou Link da Imagem</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="photo-src" required placeholder="https://... ou envie ao lado"
+                                        class="studio-input flex-1 px-3 py-2 text-xs">
+                                    <label class="px-3.5 py-2 bg-white/[0.06] border border-white/10 hover:border-brand-500 text-xs text-white rounded-lg cursor-pointer flex items-center transition-colors" title="Escolher arquivo original">
+                                        <i class="fa-solid fa-upload text-xs"></i>
+                                        <input type="file" accept="image/*" class="hidden" onchange="handlePhotoFileSelect(event)">
+                                    </label>
+                                </div>
+                                <div id="photo-preview-box" class="hidden mt-2">
+                                    <img id="photo-preview-img" src="" alt="Prévia" class="h-28 w-full object-cover rounded-lg border border-white/10">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-neutral-300 mb-1">Título da Foto</label>
+                                <input type="text" id="photo-title" required placeholder="Ex: Presença & Olhar"
+                                    class="studio-input px-3 py-2 text-xs">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] text-neutral-300 mb-1">Destino</label>
+                                    <select id="photo-category" class="studio-input px-2.5 py-2 text-xs"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-neutral-300 mb-1">Tamanho na Grade</label>
+                                    <select id="photo-size" class="studio-input px-2.5 py-2 text-xs">
+                                        <option value="">Padrão (1x1)</option>
+                                        <option value="item-tall">Vertical Alto (1x2)</option>
+                                        <option value="item-wide">Horizontal Largo (2x1)</option>
+                                        <option value="item-large">Destaque Grande (2x2)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-neutral-300 mb-1">Descrição da Foto</label>
+                                <textarea id="photo-story" rows="3" placeholder="Escreva a descrição que aparecerá ao lado ao abrir a foto..."
+                                    class="studio-input px-3 py-2 text-xs resize-none"></textarea>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="submit" id="save-photo-btn" class="flex-1 py-2.5 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs rounded-lg transition-colors">Salvar Foto</button>
+                                <button type="button" id="cancel-edit-photo-btn" onclick="resetPhotoForm()" class="hidden px-3.5 py-2.5 border border-white/15 text-neutral-300 hover:text-white text-xs font-semibold rounded-lg">Cancelar</button>
+                            </div>
+                        </form>
+                    </details>
+
+                    <!-- Lista de Fotografias no Nível Atual -->
+                    <div class="space-y-3 pt-1">
+                        <div class="flex items-center justify-between px-1">
+                            <span class="text-xs font-bold text-white flex items-center gap-2">
+                                <i class="fa-regular fa-image text-brand-400 text-xs"></i>
+                                <span>Fotografias (<span id="admin-photo-count">0</span>)</span>
+                            </span>
+                            <span class="text-[11px] text-neutral-400 inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-grip-vertical text-brand-400 text-[10px]"></i>
+                                Arraste para ordenar
+                            </span>
+                        </div>
+                        <div id="admin-photos-list" class="space-y-3">
+                            <!-- Cards das fotos renderizados via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================
+                 MÓDULO 2: IDENTIDADE VISUAL, CORES & TIPOGRAFIA
+                 ================================================================ -->
+            <div id="admin-tab-design" class="admin-tab-panel hidden space-y-4">
+                <div class="studio-card p-4 rounded-xl">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-brand-500/15 text-brand-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                        </span>
+                        <div>
+                            <h4 class="font-serif text-lg text-white leading-tight">Direção de Arte & Visual</h4>
+                            <p class="text-xs text-neutral-400 mt-0.5">Personalize cores, fontes e proporções com prévia instantânea.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Cores & Atmosfera -->
+                <div class="studio-card p-4 rounded-xl space-y-4">
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-neutral-200 flex items-center gap-2">
+                        <i class="fa-solid fa-droplet text-brand-400 text-xs"></i> Paleta & Atmosfera
+                    </h5>
+                    <div>
+                        <label class="block text-xs text-neutral-400 mb-2.5">Cor de Destaque (Botões e Detalhes)</label>
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <button type="button" onclick="applyAccentPreset('#d4af37')" class="w-9 h-9 rounded-full border-2 border-white/40 hover:scale-110 transition-transform shadow-md" style="background:#d4af37" title="Ouro Clássico"></button>
+                            <button type="button" onclick="applyAccentPreset('#e2b887')" class="w-9 h-9 rounded-full border-2 border-white/20 hover:scale-110 transition-transform shadow-md" style="background:#e2b887" title="Champagne"></button>
+                            <button type="button" onclick="applyAccentPreset('#c97b53')" class="w-9 h-9 rounded-full border-2 border-white/20 hover:scale-110 transition-transform shadow-md" style="background:#c97b53" title="Terracota"></button>
+                            <button type="button" onclick="applyAccentPreset('#7fa896')" class="w-9 h-9 rounded-full border-2 border-white/20 hover:scale-110 transition-transform shadow-md" style="background:#7fa896" title="Sálvia"></button>
+                            <button type="button" onclick="applyAccentPreset('#e5e5e5')" class="w-9 h-9 rounded-full border-2 border-white/20 hover:scale-110 transition-transform shadow-md" style="background:#e5e5e5" title="Platina"></button>
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/70 border border-white/15 cursor-pointer hover:border-brand-500 transition-colors" title="Cor personalizada">
+                                <input type="color" id="cfg-accent-color" value="#d4af37" oninput="applyAccentPreset(this.value)" class="w-5 h-5 bg-transparent border-0 cursor-pointer">
+                                <span class="text-[11px] text-neutral-300 font-medium">Outra</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-neutral-400 mb-2">Tom de Fundo do Portfólio</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="applyBgTonePreset('allblack')" data-bgtone="allblack" class="bg-tone-btn py-2.5 px-2 bg-[#030303] border border-brand-500 text-xs font-semibold text-white rounded-xl flex items-center justify-center gap-1.5 transition-all">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#030303] border border-white/40"></span>
+                                <span>Preto Puro</span>
+                            </button>
+                            <button type="button" onclick="applyBgTonePreset('charcoal')" data-bgtone="charcoal" class="bg-tone-btn py-2.5 px-2 bg-[#16161a] border border-white/10 text-xs font-semibold text-neutral-300 rounded-xl flex items-center justify-center gap-1.5 transition-all">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#27272a] border border-white/30"></span>
+                                <span>Carvão</span>
+                            </button>
+                            <button type="button" onclick="applyBgTonePreset('midnight')" data-bgtone="midnight" class="bg-tone-btn py-2.5 px-2 bg-[#070b18] border border-white/10 text-xs font-semibold text-neutral-300 rounded-xl flex items-center justify-center gap-1.5 transition-all">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#0f172a] border border-blue-400/40"></span>
+                                <span>Noite Azul</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Tipografia -->
+                <div class="studio-card p-4 rounded-xl space-y-3">
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-neutral-200 flex items-center gap-2">
+                        <i class="fa-solid fa-font text-brand-400 text-xs"></i> Tipografia Editorial
+                    </h5>
+                    <div class="space-y-2">
+                        <button type="button" onclick="applyFontPreset('playfair-inter')" data-fontpair="playfair-inter" class="font-pair-btn w-full text-left p-3 bg-[#08080b] border border-brand-500 rounded-xl transition-all">
+                            <span class="block font-serif text-base text-white">Playfair & Inter</span>
+                            <span class="block text-[11px] text-neutral-400">Editorial Clássico & Contemporâneo</span>
+                        </button>
+                        <button type="button" onclick="applyFontPreset('cormorant-jakarta')" data-fontpair="cormorant-jakarta" class="font-pair-btn w-full text-left p-3 bg-[#08080b] border border-white/10 hover:border-white/30 rounded-xl transition-all">
+                            <span class="block text-base text-white" style="font-family:'Cormorant Garamond',serif">Cormorant & Plus Jakarta</span>
+                            <span class="block text-[11px] text-neutral-400">Fine Art Poético & Suave</span>
+                        </button>
+                        <button type="button" onclick="applyFontPreset('cinzel-montserrat')" data-fontpair="cinzel-montserrat" class="font-pair-btn w-full text-left p-3 bg-[#08080b] border border-white/10 hover:border-white/30 rounded-xl transition-all">
+                            <span class="block text-sm tracking-wider text-white" style="font-family:'Cinzel',serif">CINZEL & MONTSERRAT</span>
+                            <span class="block text-[11px] text-neutral-400">Luxo Arquitetônico & Imponente</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card: Layout da Galeria e Proporções -->
+                <div class="studio-card p-4 rounded-xl space-y-4">
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-neutral-200 flex items-center gap-2">
+                        <i class="fa-solid fa-table-cells text-brand-400 text-xs"></i> Grade & Enquadramento
+                    </h5>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="applyGalleryLayout('layout-editorial')" data-glayout="layout-editorial" class="glayout-btn p-3 bg-[#08080b] border border-brand-500 text-left rounded-xl transition-all">
+                            <span class="block text-xs font-bold text-white">Editorial</span>
+                            <span class="block text-[11px] text-neutral-400">Assimétrico de revista</span>
+                        </button>
+                        <button type="button" onclick="applyGalleryLayout('layout-classic3')" data-glayout="layout-classic3" class="glayout-btn p-3 bg-[#08080b] border border-white/10 text-left rounded-xl transition-all">
+                            <span class="block text-xs font-bold text-white">Clássico 3 Col.</span>
+                            <span class="block text-[11px] text-neutral-400">Alinhado uniforme</span>
+                        </button>
+                        <button type="button" onclick="applyGalleryLayout('layout-wide2')" data-glayout="layout-wide2" class="glayout-btn p-3 bg-[#08080b] border border-white/10 text-left rounded-xl transition-all">
+                            <span class="block text-xs font-bold text-white">Amplo 2 Col.</span>
+                            <span class="block text-[11px] text-neutral-400">Fotos maiores</span>
+                        </button>
+                        <button type="button" onclick="applyGalleryLayout('layout-compact')" data-glayout="layout-compact" class="glayout-btn p-3 bg-[#08080b] border border-white/10 text-left rounded-xl transition-all">
+                            <span class="block text-xs font-bold text-white">Mosaico</span>
+                            <span class="block text-[11px] text-neutral-400">Visão panorâmica</span>
+                        </button>
+                    </div>
+
+                    <div class="pt-3 space-y-4 border-t border-white/[0.08]">
+                        <div>
+                            <div class="flex justify-between items-center text-xs text-neutral-300 mb-2">
+                                <span>Espaçamento entre Fotos</span>
+                                <span id="val-gallery-gap" class="px-2 py-0.5 rounded bg-brand-500/15 font-mono text-[11px] font-bold text-brand-400">24px</span>
+                            </div>
+                            <input type="range" id="cfg-gallery-gap" min="0" max="44" value="24" oninput="updateLiveRange('gap', this.value)" class="studio-range">
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center text-xs text-neutral-300 mb-2">
+                                <span>Arredondamento das Bordas</span>
+                                <span id="val-card-radius" class="px-2 py-0.5 rounded bg-brand-500/15 font-mono text-[11px] font-bold text-brand-400">2px</span>
+                            </div>
+                            <input type="range" id="cfg-card-radius" min="0" max="20" value="2" oninput="updateLiveRange('radius', this.value)" class="studio-range">
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center text-xs text-neutral-300 mb-2">
+                                <span>Contraste Escuro da Capa</span>
+                                <span id="val-hero-overlay" class="px-2 py-0.5 rounded bg-brand-500/15 font-mono text-[11px] font-bold text-brand-400">45%</span>
+                            </div>
+                            <input type="range" id="cfg-hero-overlay" min="15" max="85" value="45" oninput="updateLiveRange('overlay', this.value)" class="studio-range">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-300 mb-2">Alinhamento do Texto da Capa</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="applyHeroAlign('left')" data-halign="left" class="halign-btn py-2.5 bg-[#08080b] border border-brand-500 text-xs font-semibold text-white rounded-xl transition-all">À Esquerda</button>
+                                <button type="button" onclick="applyHeroAlign('center')" data-halign="center" class="halign-btn py-2.5 bg-[#08080b] border border-white/10 text-xs font-semibold text-neutral-300 rounded-xl transition-all">Centralizado</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="saveDesignSettings()" class="w-full min-h-[46px] bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs uppercase tracking-wider py-3.5 rounded-xl transition-all shadow-lg shadow-brand-500/20">
+                    Salvar Aparência & Estilo
+                </button>
+            </div>
+
+            <!-- ================================================================
+                 MÓDULO 3: SEÇÕES & TEXTOS DO PORTFÓLIO
+                 ================================================================ -->
+            <div id="admin-tab-paginas" class="admin-tab-panel hidden space-y-3.5">
+                <div class="studio-card p-4 rounded-xl">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-brand-500/15 text-brand-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-pen-nib text-xs"></i>
+                        </span>
+                        <div>
+                            <h4 class="font-serif text-lg text-white leading-tight">Conteúdo & Seções</h4>
+                            <p class="text-xs text-neutral-400 mt-0.5">Expanda cada seção para editar textos, imagens e visibilidade.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acordeão 1: Marca & Capa -->
+                <details id="acc-hero" open class="studio-card rounded-xl group overflow-hidden">
+                    <summary class="p-4 cursor-pointer flex items-center justify-between text-xs font-bold text-white select-none hover:bg-white/[0.02] transition-colors">
+                        <span class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-brand-500/15 text-brand-400 flex items-center justify-center text-[11px] font-mono">01</span>
+                            <span>Marca & Capa Inicial</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-xs text-neutral-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <form onsubmit="saveSiteTexts(event)" class="p-4 pt-3 border-t border-white/[0.08] space-y-3 bg-[#09090d]">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] text-neutral-400 mb-1">Nome Principal</label>
+                                <input type="text" id="cfg-brand-name" oninput="livePreviewText('brand-header-name', this.value); livePreviewText('brand-footer-name', this.value)" class="studio-input px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-neutral-400 mb-1">Complemento</label>
+                                <input type="text" id="cfg-brand-sub" oninput="livePreviewText('brand-header-sub', this.value); livePreviewText('brand-footer-sub', this.value)" class="studio-input px-3 py-2 text-xs">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-neutral-400 mb-1">Sobretítulo da Capa</label>
+                            <input type="text" id="cfg-hero-eyebrow" oninput="livePreviewText('hero-eyebrow', this.value)" class="studio-input px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-neutral-400 mb-1">Título Principal (Linha 1)</label>
+                            <input type="text" id="cfg-hero-title1" oninput="livePreviewText('hero-title-1', this.value)" class="studio-input px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-neutral-400 mb-1">Título Principal (Linha 2)</label>
+                            <input type="text" id="cfg-hero-title2" oninput="livePreviewHtml('hero-title-2', this.value)" class="studio-input px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-neutral-400 mb-1">Texto de Apresentação</label>
+                            <textarea id="cfg-hero-subtitle" rows="2" oninput="livePreviewText('hero-subtitle', this.value)" class="studio-input px-3 py-2 text-xs resize-none"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] text-neutral-400 mb-1">Texto do Botão</label>
+                                <input type="text" id="cfg-hero-cta" oninput="livePreviewText('hero-cta-text', this.value)" class="studio-input px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-neutral-400 mb-1">Título da Galeria</label>
+                                <input type="text" id="cfg-gallery-title" oninput="livePreviewHtml('gallery-title', this.value)" class="studio-input px-3 py-2 text-xs">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-neutral-400 mb-1">Foto de Fundo da Capa</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="cfg-hero-bg" oninput="livePreviewImg('hero-bg-img', this.value)" class="studio-input flex-1 px-3 py-2 text-xs">
+                                <label class="px-3.5 py-2 bg-white/[0.06] border border-white/10 hover:border-brand-500 text-xs text-white rounded-lg cursor-pointer flex items-center transition-colors" title="Enviar foto do dispositivo">
+                                    <i class="fa-solid fa-upload text-xs"></i>
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleConfigImageUpload(event, 'cfg-hero-bg', 'hero-bg-img')">
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs rounded-lg transition-colors">Salvar Capa</button>
+                    </form>
+                </details>
+
+                <!-- Acordeão 2: Seção Sobre Mim -->
+                <details id="acc-sobre" class="studio-card rounded-xl group overflow-hidden">
+                    <summary class="p-4 cursor-pointer flex items-center justify-between text-xs font-bold text-white select-none hover:bg-white/[0.02] transition-colors">
+                        <span class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-brand-500/15 text-brand-400 flex items-center justify-center text-[11px] font-mono">02</span>
+                            <span>Seção Sobre Mim</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-xs text-neutral-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <form onsubmit="saveSiteTexts(event)" class="p-4 pt-3 border-t border-white/[0.08] space-y-3 bg-[#09090d]">
+                        <label class="flex items-center justify-between p-3 bg-[#121218] border border-white/[0.08] rounded-xl cursor-pointer">
+                            <span class="text-xs font-medium text-neutral-200">Exibir seção no site</span>
+                            <input type="checkbox" id="cfg-show-sobre" checked onchange="toggleSectionLive('sobre', this.checked)" class="studio-switch">
+                        </label>
+                        <div>
+                            <label class="block text-[11px] text-neutral-400 mb-1">Retrato de Perfil</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="cfg-about-img" oninput="livePreviewImg('about-img', this.value)" class="studio-input flex-1 px-3 py-2 text-xs">
+                                <label class="px-3.5 py-2 bg-white/[0.06] border border-white/10 hover:border-brand-500 text-xs text-white rounded-lg cursor-pointer flex items-center transition-colors" title="Enviar foto do dispositivo">
+                                    <i class="fa-solid fa-upload text-xs"></i>
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleConfigImageUpload(event, 'cfg-about-img', 'about-img')">
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-neutral-400 mb-1">Título da Seção</label>
+                            <input type="text" id="cfg-about-title" oninput="livePreviewHtml('about-title', this.value)" class="studio-input px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-neutral-400 mb-1">Parágrafo 1</label>
+                            <textarea id="cfg-about-p1" rows="2" oninput="livePreviewText('about-p1', this.value)" class="studio-input px-3 py-2 text-xs resize-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-neutral-400 mb-1">Parágrafo 2</label>
+                            <textarea id="cfg-about-p2" rows="2" oninput="livePreviewText('about-p2', this.value)" class="studio-input px-3 py-2 text-xs resize-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-neutral-400 mb-1">Parágrafo 3</label>
+                            <textarea id="cfg-about-p3" rows="2" oninput="livePreviewText('about-p3', this.value)" class="studio-input px-3 py-2 text-xs resize-none"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] text-neutral-400 mb-1">Link Instagram</label>
+                                <input type="text" id="cfg-about-ig" class="studio-input px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-neutral-400 mb-1">Link Pinterest</label>
+                                <input type="text" id="cfg-about-pin" class="studio-input px-3 py-2 text-xs">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs rounded-lg transition-colors">Salvar Sobre Mim</button>
+                    </form>
+                </details>
+
+                <!-- Acordeão 3: Serviços -->
+                <details id="acc-servicos" class="studio-card rounded-xl group overflow-hidden">
+                    <summary class="p-4 cursor-pointer flex items-center justify-between text-xs font-bold text-white select-none hover:bg-white/[0.02] transition-colors">
+                        <span class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-brand-500/15 text-brand-400 flex items-center justify-center text-[11px] font-mono">03</span>
+                            <span>Serviços & Pacotes</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-xs text-neutral-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <form onsubmit="saveServicesConfig(event)" class="p-4 pt-3 border-t border-white/[0.08] space-y-3 bg-[#09090d]">
+                        <label class="flex items-center justify-between p-3 bg-[#121218] border border-white/[0.08] rounded-xl cursor-pointer">
+                            <span class="text-xs font-medium text-neutral-200">Exibir serviços no site</span>
+                            <input type="checkbox" id="cfg-show-servicos" checked onchange="toggleSectionLive('experiencia', this.checked)" class="studio-switch">
+                        </label>
+                        <div id="admin-services-inputs" class="space-y-2.5"></div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="addServiceCardAdmin()" class="flex-1 py-2.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-brand-500 text-neutral-200 text-xs font-semibold rounded-lg transition-colors">+ Novo Serviço</button>
+                            <button type="submit" class="flex-1 py-2.5 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs rounded-lg transition-colors">Salvar Serviços</button>
+                        </div>
+                    </form>
+                </details>
+
+                <!-- Acordeão 4: Depoimentos -->
+                <details id="acc-depoimentos" class="studio-card rounded-xl group overflow-hidden">
+                    <summary class="p-4 cursor-pointer flex items-center justify-between text-xs font-bold text-white select-none hover:bg-white/[0.02] transition-colors">
+                        <span class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-brand-500/15 text-brand-400 flex items-center justify-center text-[11px] font-mono">04</span>
+                            <span>Depoimentos de Clientes</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-xs text-neutral-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="p-4 pt-3 border-t border-white/[0.08] space-y-3 bg-[#09090d]">
+                        <label class="flex items-center justify-between p-3 bg-[#121218] border border-white/[0.08] rounded-xl cursor-pointer">
+                            <span class="text-xs font-medium text-neutral-200">Exibir depoimentos no site</span>
+                            <input type="checkbox" id="cfg-show-depoimentos" checked onchange="toggleSectionLive('testimonial-section', this.checked)" class="studio-switch">
+                        </label>
+                        <form onsubmit="addTestimonialAdmin(event)" class="space-y-2.5 bg-[#121218] p-3.5 rounded-xl border border-white/[0.08]">
+                            <label class="block text-[11px] text-neutral-300 font-semibold">Novo Depoimento</label>
+                            <textarea id="new-test-text" rows="2" required placeholder="O que o cliente disse sobre o ensaio..." class="studio-input px-3 py-2 text-xs resize-none"></textarea>
+                            <div class="flex gap-2">
+                                <input type="text" id="new-test-author" required placeholder="Nome — Tipo de Ensaio" class="studio-input flex-1 px-3 py-2 text-xs">
+                                <button type="submit" class="px-3.5 py-2 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs rounded-lg transition-colors shrink-0">+ Adicionar</button>
+                            </div>
+                        </form>
+                        <div id="admin-testimonials-list" class="space-y-2"></div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- ================================================================
+                 MÓDULO 4: CONTATO & FORMULÁRIO DE RESERVA
+                 ================================================================ -->
+            <div id="admin-tab-contato" class="admin-tab-panel hidden space-y-4">
+                <div class="studio-card p-4 rounded-xl">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-brand-500/15 text-brand-400 flex items-center justify-center shrink-0">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                        </span>
+                        <div>
+                            <h4 class="font-serif text-lg text-white leading-tight">Contato & Agendamento</h4>
+                            <p class="text-xs text-neutral-400 mt-0.5">Gerencie canais diretos e as opções do formulário de orçamento.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form onsubmit="saveContactConfig(event)" class="space-y-4">
+                    <!-- Card: Canais de Atendimento -->
+                    <div class="studio-card p-4 rounded-xl space-y-3.5">
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-neutral-200 flex items-center gap-2">
+                            <i class="fa-solid fa-headset text-brand-400 text-xs"></i> Canais Diretos
+                        </h5>
+
+                        <div>
+                            <label class="block text-[11px] font-medium text-neutral-300 mb-1">WhatsApp (DDI 55 + DDD + Número)</label>
+                            <input type="text" id="cfg-wa-number" required placeholder="5511999999999" class="studio-input px-3 py-2.5 text-xs font-mono">
+                        </div>
+
+                        <label class="flex items-center justify-between p-3 bg-[#09090d] border border-white/[0.08] rounded-xl cursor-pointer">
+                            <div>
+                                <span class="block text-xs font-medium text-neutral-200">Botão flutuante do WhatsApp</span>
+                                <span class="block text-[11px] text-neutral-500">Atalho fixo no canto inferior direito</span>
+                            </div>
+                            <input type="checkbox" id="cfg-floating-wa" onchange="toggleFloatingWaLive(this.checked)" class="studio-switch">
+                        </label>
+
+                        <div>
+                            <label class="block text-[11px] font-medium text-neutral-300 mb-1">E-mail para Receber Orçamentos</label>
+                            <input type="email" id="cfg-contact-email" required oninput="livePreviewText('contact-email-text', this.value)" class="studio-input px-3 py-2.5 text-xs">
+                            <p class="text-[11px] text-neutral-400 mt-2 leading-relaxed bg-[#09090d] p-2.5 rounded-lg border border-white/[0.06] flex items-start gap-2">
+                                <i class="fa-solid fa-envelope-circle-check text-brand-400 text-xs mt-0.5"></i>
+                                <span>Os pedidos enviados pelo site chegam neste endereço. No primeiro envio, confirme o e-mail de ativação.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card: Textos de Reserva e Rodapé -->
+                    <div class="studio-card p-4 rounded-xl space-y-3.5">
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-neutral-200 flex items-center gap-2">
+                            <i class="fa-solid fa-align-left text-brand-400 text-xs"></i> Textos da Seção & Rodapé
+                        </h5>
+                        <div>
+                            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Subtítulo de Reserva</label>
+                            <textarea id="cfg-contact-subtitle" rows="2" oninput="livePreviewText('contact-subtitle', this.value)" class="studio-input px-3 py-2 text-xs resize-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Direitos Autorais (Rodapé)</label>
+                            <input type="text" id="cfg-footer-copy" oninput="livePreviewText('footer-copy', this.value)" class="studio-input px-3 py-2 text-xs">
+                        </div>
+                    </div>
+
+                    <!-- Card: Opções de Tipo de Ensaio -->
+                    <div class="studio-card p-4 rounded-xl space-y-3">
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-neutral-200 flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-brand-400 text-xs"></i> Opções de "Tipo de Ensaio"
+                            </h5>
+                            <p class="text-[11px] text-neutral-400 mt-0.5">Personalize os tipos de sessão exibidos no formulário.</p>
+                        </div>
+
+                        <div id="admin-session-types-list" class="space-y-1.5">
+                            <!-- Opções renderizadas via JS -->
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input type="text" id="new-session-type-input" placeholder="Nova opção (ex: Gestante)..."
+                                onkeydown="if(event.key==='Enter'){event.preventDefault(); addSessionTypeAdmin();}"
+                                class="studio-input flex-1 px-3 py-2 text-xs">
+                            <button type="button" onclick="addSessionTypeAdmin()" class="px-3.5 py-2 bg-white/[0.07] hover:bg-brand-500 border border-white/10 hover:border-brand-500 text-white hover:text-black font-bold text-xs rounded-lg transition-colors shrink-0">
+                                + Adicionar
+                            </button>
+                        </div>
+
+                        <div class="p-3.5 bg-[#09090d] border border-white/[0.08] rounded-xl space-y-3">
+                            <label class="flex items-center justify-between cursor-pointer">
+                                <span class="text-xs font-medium text-neutral-200">Permitir campo livre para o cliente</span>
+                                <input type="checkbox" id="cfg-allow-custom-session" checked onchange="previewSessionTypesLive()" class="studio-switch">
+                            </label>
+                            <div id="custom-session-settings-box" class="space-y-2.5 pt-2 border-t border-white/[0.06]">
+                                <div>
+                                    <label class="block text-[11px] text-neutral-400 mb-1">Texto da opção no menu</label>
+                                    <input type="text" id="cfg-custom-session-label" oninput="previewSessionTypesLive()" placeholder="Outro (escrever...)"
+                                        class="studio-input px-3 py-1.5 text-xs">
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="col-span-2">
+                                        <label class="block text-[11px] text-neutral-400 mb-1">Exemplo no campo</label>
+                                        <input type="text" id="cfg-custom-session-placeholder" oninput="previewSessionTypesLive()" placeholder="Ex: Formatura, Família..."
+                                            class="studio-input px-3 py-1.5 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-neutral-400 mb-1">Máx. letras</label>
+                                        <input type="number" id="cfg-custom-session-max" min="5" max="60" value="20" oninput="previewSessionTypesLive()"
+                                            class="studio-input px-2.5 py-1.5 text-xs font-mono">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full min-h-[46px] py-3.5 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-brand-500/20">
+                        Salvar Configurações de Contato
+                    </button>
+                </form>
+            </div>
+
+            <!-- ================================================================
+                 MÓDULO 5: PUBLICAÇÃO & CÓPIA DE SEGURANÇA
+                 ================================================================ -->
+            <div id="admin-tab-publicar" class="admin-tab-panel hidden space-y-4">
+                
+                <!-- Resumo Rápido do Portfólio -->
+                <div class="studio-card p-4 rounded-xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-neutral-300 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-pie text-brand-400 text-xs"></i> Resumo do Acervo
+                        </span>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full">
+                            Sincronizado
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="p-2.5 rounded-xl bg-[#09090d] border border-white/[0.06]">
+                            <span id="stat-total-albums" class="block font-serif text-xl text-white">4</span>
+                            <span class="text-[10px] uppercase tracking-wider text-neutral-400">Álbuns</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#09090d] border border-white/[0.06]">
+                            <span id="stat-total-folders" class="block font-serif text-xl text-brand-400">3</span>
+                            <span class="text-[10px] uppercase tracking-wider text-neutral-400">Pastas</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#09090d] border border-white/[0.06]">
+                            <span id="stat-total-photos" class="block font-serif text-xl text-white">10</span>
+                            <span class="text-[10px] uppercase tracking-wider text-neutral-400">Fotos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Publicar Site -->
+                <div class="studio-card p-4 rounded-xl space-y-3.5 border-brand-500/30">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-500/15 border border-brand-500/30 text-brand-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-globe text-base"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-lg text-white leading-tight">Publicar Atualizações</h4>
+                            <p class="text-[11px] text-neutral-400">Gera o arquivo final pronto para o ar.</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-neutral-300 leading-relaxed">
+                        Baixe o arquivo <strong class="text-white">index.html</strong> autocontido já com todas as suas fotos em resolução original, álbuns, pastas, cores e textos embutidos.
+                    </p>
+                    <button type="button" onclick="exportStandaloneHTML()" class="w-full min-h-[46px] py-3 bg-brand-500 hover:bg-brand-400 text-black font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-500/20">
+                        <i class="fa-solid fa-download text-xs"></i> Baixar Arquivo do Site (index.html)
+                    </button>
+                </div>
+
+                <!-- Card: Backup JSON -->
+                <div class="studio-card p-4 rounded-xl space-y-3.5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 text-neutral-200 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shield-halved text-base text-brand-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-lg text-white leading-tight">Cópia de Segurança</h4>
+                            <p class="text-[11px] text-neutral-400">Exporte ou restaure um arquivo de backup.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button type="button" onclick="exportJsonBackup()" class="min-h-[42px] py-2.5 px-3 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-brand-500 text-white text-xs font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-file-export text-brand-400 text-xs"></i>
+                            <span>Salvar Backup</span>
+                        </button>
+                        <label class="min-h-[42px] py-2.5 px-3 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-brand-500 text-white text-xs font-semibold rounded-xl text-center cursor-pointer transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-file-import text-brand-400 text-xs"></i>
+                            <span>Restaurar</span>
+                            <input type="file" accept=".json" class="hidden" onchange="importJsonBackup(event)">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Estado JSON Embutido (Usado ao Exportar/Atualizar o index.html) -->
+    <script id="cms-embedded-state" type="application/json">{}</script>
+
+    <!-- ########################################################################
+         BLOCO 3: JAVASCRIPT (ÁLBUNS, PASTAS, ZOOM HD E ESTÚDIO AO VIVO)
+         ######################################################################## -->
+    <script src="./js/script.js" defer></script>
+</body>
+</html>
