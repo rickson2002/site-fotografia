@@ -222,10 +222,68 @@
         let lbPanY = 0;
         const LB_MIN_ZOOM = 1;
 
-        const STUDIO_DB_NAME = "RicksonStudioDB";
+const STUDIO_DB_NAME = "RicksonStudioDB";
         const STUDIO_STORE_NAME = "portfolio_state";
         const STUDIO_LS_FALLBACK = "rickson_studio_state_v1";
         const MAX_FEATURED_ALBUMS = 4;
+
+        /* ==========================================================================
+           CONEXÃO COM FIREBASE FIRESTORE (SINCRONIZAÇÃO ENTRE TODOS OS APARELHOS)
+           ========================================================================== */
+        const firebaseConfig = {
+            apiKey: "AIzaSyDBQQsDQRE-r1xKr6saUbayxB4mDULdnvg",
+            authDomain: "site-fotografia-fc316.firebaseapp.com",
+            projectId: "site-fotografia-fc316",
+            storageBucket: "site-fotografia-fc316.firebasestorage.app",
+            messagingSenderId: "129869702431",
+            appId: "1:129869702431:web:57287da394c336b8db3c2a",
+            measurementId: "G-5NS4K49T0X"
+        };
+
+        let cloudDb = null;
+        try {
+            if (window.firebase) {
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(firebaseConfig);
+                }
+                cloudDb = firebase.firestore();
+            }
+        } catch (err) {
+            console.warn("Aviso ao iniciar Firebase:", err);
+        }
+
+        const FIRESTORE_CHUNK_SIZE = 700000;
+
+        async function writeCloudLargeField(docId, fieldName, rawValue) {
+            const str = String(rawValue || "");
+            if (!cloudDb || str.length <= FIRESTORE_CHUNK_SIZE) {
+                return { value: str, chunks: 0 };
+            }
+            const totalChunks = Math.ceil(str.length / FIRESTORE_CHUNK_SIZE);
+            const writes = [];
+            for (let i = 0; i < totalChunks; i++) {
+                const slice = str.slice(i * FIRESTORE_CHUNK_SIZE, (i + 1) * FIRESTORE_CHUNK_SIZE);
+                writes.push(
+                    cloudDb.collection("media_chunks").doc(`${docId}_${fieldName}_${i}`).set({ data: slice })
+                );
+            }
+            await Promise.all(writes);
+            return { value: "", chunks: totalChunks };
+        }
+
+        async function readCloudLargeField(docId, fieldName, currentVal, chunksCount) {
+            if (!cloudDb || !chunksCount || chunksCount <= 0) {
+                return currentVal || "";
+            }
+            const reads = [];
+            for (let i = 0; i < chunksCount; i++) {
+                reads.push(
+                    cloudDb.collection("media_chunks").doc(`${docId}_${fieldName}_${i}`).get()
+                );
+            }
+            const snaps = await Promise.all(reads);
+            return snaps.map(s => (s.exists ? (s.data().data || "") : "")).join("");
+        }
 
         /* ==========================================================================
            2. UTILITÁRIOS DE HIERARQUIA DE PASTAS E PERSISTÊNCIA
@@ -418,7 +476,25 @@
             });
         }
 
-        async function loadStateFromDB() {
+        async function saveLocalCache() {
+            const payload = { galleryData, siteContent };
+            try {
+                const db = await openStudioDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(STUDIO_STORE_NAME, "readwrite");
+                    const store = tx.objectStore(STUDIO_STORE_NAME);
+                    const req = store.put(payload, "current");
+                    req.onsuccess = () => resolve(true);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch (err) {
+                try {
+                    localStorage.setItem(STUDIO_LS_FALLBACK, JSON.stringify(payload));
+                } catch (e) {}
+            }
+        }
+
+        async function loadLocalCache() {
             try {
                 const db = await openStudioDB();
                 return await new Promise((resolve) => {
@@ -461,21 +537,110 @@
             }
         }
 
-        async function saveStateToDB() {
-            const payload = { galleryData, siteContent };
-            try {
-                const db = await openStudioDB();
-                await new Promise((resolve, reject) => {
-                    const tx = db.transaction(STUDIO_STORE_NAME, "readwrite");
-                    const store = tx.objectStore(STUDIO_STORE_NAME);
-                    const req = store.put(payload, "current");
-                    req.onsuccess = () => resolve(true);
-                    req.onerror = () => reject(req.error);
-                });
-            } catch (err) {
+        async function loadStateFromDB() {
+            if (cloudDb) {
                 try {
-                    localStorage.setItem(STUDIO_LS_FALLBACK, JSON.stringify(payload));
-                } catch (e) {}
+                    const [configSnap, photosSnap] = await Promise.all([
+                        cloudDb.collection("portfolio").doc("config").get(),
+                        cloudDb.collection("photos").get()
+                    ]);
+
+                    let hasCloudData = false;
+                    let syncedPhotosFlag = false;
+
+                    if (configSnap.exists) {
+                        const cfg = configSnap.data();
+                        if (cfg && cfg.siteContent) {
+                            const restored = { ...defaultSiteContent, ...cfg.siteContent };
+                            if (cfg.heroBgChunks > 0) {
+                                restored.heroBg = await readCloudLargeField("config", "heroBg", restored.heroBg, cfg.heroBgChunks);
+                            }
+                            if (cfg.aboutImgChunks > 0) {
+                                restored.aboutImg = await readCloudLargeField("config", "aboutImg", restored.aboutImg, cfg.aboutImgChunks);
+                            }
+                            siteContent = restored;
+                            hasCloudData = true;
+                            syncedPhotosFlag = !!cfg.hasSyncedPhotos;
+                        }
+                    }
+
+                    if (!photosSnap.empty) {
+                        const cloudPhotos = await Promise.all(
+                            photosSnap.docs.map(async (doc) => {
+                                const p = doc.data();
+                                if (p.srcChunks > 0) {
+                                    p.src = await readCloudLargeField(p.id || doc.id, "src", p.src, p.srcChunks);
+                                }
+                                delete p.srcChunks;
+                                return p;
+                            })
+                        );
+                        cloudPhotos.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+                        galleryData = cloudPhotos;
+                        hasCloudData = true;
+                    } else if (syncedPhotosFlag) {
+                        galleryData = [];
+                    }
+
+                    if (hasCloudData) {
+                        normalizeAlbumFeaturedState();
+                        await saveLocalCache();
+                        return true;
+                    }
+                } catch (err) {
+                    console.warn("Erro ao buscar dados do Firebase, usando cache local:", err);
+                }
+            }
+
+            return await loadLocalCache();
+        }
+
+        async function saveStateToDB() {
+            await saveLocalCache();
+
+            if (!cloudDb) return;
+
+            try {
+                // 1. Prepara e salva configurações e textos do site na nuvem
+                const contentToSave = JSON.parse(JSON.stringify(siteContent));
+                const heroPack = await writeCloudLargeField("config", "heroBg", contentToSave.heroBg);
+                const aboutPack = await writeCloudLargeField("config", "aboutImg", contentToSave.aboutImg);
+                contentToSave.heroBg = heroPack.value;
+                contentToSave.aboutImg = aboutPack.value;
+
+                await cloudDb.collection("portfolio").doc("config").set({
+                    siteContent: contentToSave,
+                    heroBgChunks: heroPack.chunks,
+                    aboutImgChunks: aboutPack.chunks,
+                    hasSyncedPhotos: true,
+                    updatedAt: Date.now()
+                });
+
+                // 2. Remove do Firestore fotos que foram excluídas no painel
+                const existingSnap = await cloudDb.collection("photos").get();
+                const currentIds = new Set(galleryData.map(p => p.id));
+                const deleteOps = [];
+                existingSnap.forEach((doc) => {
+                    if (!currentIds.has(doc.id)) {
+                        deleteOps.push(doc.ref.delete());
+                    }
+                });
+                if (deleteOps.length > 0) {
+                    await Promise.all(deleteOps);
+                }
+
+                // 3. Salva cada foto atualizada no Firestore
+                const photoOps = galleryData.map(async (photo, idx) => {
+                    const photoCopy = { ...photo, order: idx };
+                    const srcPack = await writeCloudLargeField(photoCopy.id, "src", photoCopy.src);
+                    photoCopy.src = srcPack.value;
+                    photoCopy.srcChunks = srcPack.chunks;
+                    return cloudDb.collection("photos").doc(photoCopy.id).set(photoCopy);
+                });
+                await Promise.all(photoOps);
+            } catch (err) {
+                console.error("Erro ao salvar no Firebase:", err);
+                showAdminToast("Atenção: não foi possível sincronizar com o Firebase.");
             }
         }
 
