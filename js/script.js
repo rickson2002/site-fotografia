@@ -674,13 +674,17 @@ const STUDIO_DB_NAME = "RicksonStudioDB";
             if (activeAdminGalleryId) {
                 renderAdminInsideView();
             } else {
+
                 renderAdminGalleriesOverview();
             }
+
             populatePhotoCategorySelect();
             updateAdminArchiveStats();
+
         }
 
         function readOriginalImageFile(file) {
+
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = (ev) => {
@@ -689,10 +693,13 @@ const STUDIO_DB_NAME = "RicksonStudioDB";
                     img.onload = () => resolve({ dataUrl, width: img.naturalWidth, height: img.naturalHeight });
                     img.onerror = () => resolve({ dataUrl, width: 0, height: 0 });
                     img.src = dataUrl;
+
                 };
+
                 reader.onerror = () => reject(new Error("Erro ao ler arquivo"));
                 reader.readAsDataURL(file);
             });
+
         }
 
         /* ==========================================================================
